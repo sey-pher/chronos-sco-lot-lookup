@@ -12,13 +12,29 @@ Use InterSystems Supply Chain Orchestrator Community Edition 2026.1-1.7.3 with i
    zpm "enable -map -namespaces SC"
    ```
 
-2. Switch to `SC`. Once version 0.1.0 is available in the community registry, install it and verify the version in the list.
+2. Have the administrator configure the outbound TLS client profile `pm.community.intersystems.com` to validate the server certificate against the system CA bundle (`/etc/ssl/certs/ca-certificates.crt` in the tested SCO image) and enable hostname verification. Keep TLS verification enabled.
+
+3. Switch to `SC` and inspect the configured registries. On a fresh SCO namespace, the list may be empty:
 
    ```objectscript
    zn "SC"
+   zpm "repo -list"
+   ```
+
+   Only if the official community registry is missing, configure it in `SC` for installation (not publishing):
+
+   ```objectscript
+   zpm "repo -r -n Community -url https://pm.community.intersystems.com/ -publish 0"
+   ```
+
+4. Install the published version and verify the installed module:
+
+   ```objectscript
    zpm "install chronos-sco-lot-lookup 0.1.0"
    zpm "list"
    ```
+
+   This install was verified against a fresh SCO CE instance; the repository contains the component only, not inventory data.
 
 ## Look up a lot
 
