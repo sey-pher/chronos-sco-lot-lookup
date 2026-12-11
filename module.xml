@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="IRIS" version="26">
+<Document name="chronos-sco-lot-lookup.ZPM"><Module>
+  <Name>chronos-sco-lot-lookup</Name>
+  <Version>0.1.0</Version>
+  <Description>Read the next shippable lot from a populated SCO namespace.</Description>
+  <SourcesRoot>src</SourcesRoot>
+  <Resource Name="Chronos.SCO.Toolkit.PKG"/>
+</Module></Document></Export>
